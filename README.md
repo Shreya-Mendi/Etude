@@ -343,3 +343,7 @@ commercially:
 MAESTRO is what nearly every good piano-transcription model is trained on, so
 "just use a pretrained model" quietly inherits a non-commercial restriction.
 The current FFT approach has no such problem — it isn't trained on anything.
+
+## License
+
+Étude is released under the [PolyForm Noncommercial License 1.0.0](LICENSE). You can use, change and share it for personal, learning and research purposes. Commercial use needs my permission, so get in touch if that is what you have in mind.
