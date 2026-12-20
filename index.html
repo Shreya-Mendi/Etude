@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Étude — learn the music you already love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Silkscreen:wght@400;700&family=Great+Vibes&family=Noto+Music&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/app.css" />
+    <link rel="stylesheet" href="/src/styles/scene.css" />
+  </head>
+  <body>
+    <div id="scene" aria-hidden="true"></div>
+    <canvas id="ambient" aria-hidden="true"></canvas>
+
+    <nav class="topbar" aria-label="Étude">
+      <a class="topbar-brand" href="#/">Étude</a>
+      <div class="topbar-links">
+        <a href="#/library" data-nav="library">Library</a>
+        <a href="#/tune" data-nav="tune">Tune</a>
+        <a href="#/pitch" data-nav="pitch">Pitch</a>
+        <a href="#/pricing" data-nav="pricing">Pricing</a>
+      </div>
+      <div class="topbar-right">
+        <span class="chip" id="streakChip" title="practice streak">☽ 0</span>
+        <span class="chip" id="xpChip" title="experience">✦ 0</span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+          <span class="theme-sun">☀</span><span class="theme-moon">☾</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="plate">
+      <!-- ================= HOME ================= -->
+      <section class="screen home" data-screen="home" hidden>
+        <header class="masthead">
+          <div class="masthead-rule" aria-hidden="true"></div>
+          <h1 class="wordmark wordmark-script">Étude</h1>
+          <p class="masthead-sub">
+            Studies for the Pianoforte &middot; from the music you already love
+          </p>
+          <div class="masthead-rule is-lower" aria-hidden="true"></div>
+        </header>
+
+        <div class="home-grid">
+          <article class="hero-card" id="homeResume" hidden>
+            <p class="card-no">Pick up where you left off</p>
+            <h2 class="hero-title" id="resumeTitle"></h2>
+            <p class="hero-sub" id="resumeSub"></p>
+            <div class="hero-map" id="resumeMap" aria-hidden="true"></div>
+            <button class="brass-btn" id="resumeBtn" type="button">Continue</button>
+          </article>
+
+          <article class="hero-card is-begin" id="homeBegin">
+            <p class="card-no">Begin</p>
+            <h2 class="hero-title">Bring a song. Sit at your piano.</h2>
+            <p class="hero-sub">
+              Drop in sheet music or MIDI and Étude turns it into short phrases, lights
+              the key to play, hears what you played, and keeps score of what you have
+              learned.
+            </p>
+            <div class="hero-actions">
+              <button class="brass-btn" id="beginBtn" type="button">Choose a study</button>
+              <button class="ghost-btn" id="tuneBtn" type="button">check the microphone first</button>
+            </div>
+          </article>
+
+          <aside class="today-card">
+            <p class="card-no">Today</p>
+            <div class="today-ring" id="todayRing" style="--pct: 0">
+              <span id="todayMinutes">0</span><small>/ <span id="todayGoal">15</span> min</small>
+            </div>
+            <p class="today-line" id="todayLine">A little every day beats a lot once.</p>
+          </aside>
+        </div>
+
+        <section class="how">
+          <div class="how-step">
+            <span class="how-glyph">♪</span>
+            <h3>Your song, in pieces</h3>
+            <p>Any score becomes phrases of a few bars. You learn one at a time, one hand at a time.</p>
+          </div>
+          <div class="how-step">
+            <span class="how-glyph">✧</span>
+            <h3>The river of notes</h3>
+            <p>Notes fall onto the key you should press. The river waits for you, never drops you.</p>
+          </div>
+          <div class="how-step">
+            <span class="how-glyph">◎</span>
+            <h3>It hears your piano</h3>
+            <p>No cables. The microphone hears the note you played and lights it red if it was wrong.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= LIBRARY ================= -->
+      <section class="screen" data-screen="library" hidden>
+        <header class="screen-head">
+          <h2 class="screen-title">The shelf</h2>
+          <p class="screen-sub">Three studies to start on, and room for anything you bring.</p>
+        </header>
+
+        <nav class="shelf" id="shelf" aria-label="Choose a study"></nav>
+
+        <section class="bring" id="bring">
+          <div class="bring-rule" aria-hidden="true"><span>or bring your own</span></div>
+
+          <div class="drop" id="drop" tabindex="0" role="button">
+            <p class="drop-mark" aria-hidden="true">♪</p>
+            <p class="drop-line">Drop a score here, or <span class="drop-link">choose a file</span></p>
+            <p class="drop-sub">
+              MusicXML (.musicxml, .mxl) or MIDI (.mid) — exported from MuseScore, Finale,
+              Sibelius or anything else
+            </p>
+            <input type="file" id="fileInput" accept=".musicxml,.mxl,.xml,.mid,.midi" hidden />
+          </div>
+
+          <div class="bring-opts">
+            <span class="console-label">learn the</span>
+            <div class="sources" id="handPick" role="radiogroup"></div>
+          </div>
+
+          <p class="bring-error" id="bringError" hidden></p>
+        </section>
+      </section>
+
+      <!-- ================= PIECE PLAN ================= -->
+      <section class="screen" data-screen="piece" hidden>
+        <header class="screen-head is-split">
+          <div>
+            <h2 class="screen-title" id="planTitle"></h2>
+            <p class="screen-sub" id="planMeta"></p>
+          </div>
+          <a class="ghost-btn" href="#/library">← the shelf</a>
+        </header>
+
+        <p class="piece-blurb" id="planBlurb"></p>
+
+        <div class="completion">
+          <div class="completion-head">
+            <span class="console-label">completion</span>
+            <span class="completion-pct" id="planPct">0%</span>
+          </div>
+          <div class="rail is-flat" aria-hidden="true"><div class="rail-fill" id="planFill"></div></div>
+          <p class="completion-legend">
+            Each phrase has stages: <span class="stage-pip is-done">RH</span> right hand,
+            <span class="stage-pip is-done">LH</span> left hand, <span class="stage-pip is-done">both</span> together,
+            <span class="stage-pip is-done">time</span> in time. Clear every stage once and the phrase is mastered.
+          </p>
+        </div>
+
+        <div class="guide" id="planGuide">
+          <span class="guide-pip" aria-hidden="true"></span>
+          <p class="guide-say" id="planSay"></p>
+        </div>
+
+        <div class="phrase-map" id="phraseMap" role="list"></div>
+
+        <div class="plan-actions">
+          <button class="brass-btn" id="planStart" type="button">Start phrase 1</button>
+          <button class="ghost-btn" id="planWhole" type="button">play the whole piece</button>
+          <button class="ghost-btn is-danger" id="planForget" type="button" hidden>remove this score</button>
+        </div>
+
+        <dl class="plan-stats" id="planStats"></dl>
+      </section>
+
+      <!-- ================= PLAY ================= -->
+      <section class="screen stage" data-screen="play" hidden>
+        <div class="stage-wrap">
+          <div class="stage-head">
+            <div>
+              <h2 class="piece-title" id="pieceTitle"></h2>
+              <p class="piece-meta" id="pieceMeta"></p>
+            </div>
+            <div class="stage-head-right">
+              <span class="stage-mode" id="stageMode"></span>
+              <span class="stage-count" id="stepCount"></span>
+              <button class="ghost-btn" id="backBtn" type="button">← the plan</button>
+            </div>
+          </div>
+
+          <div class="rail" aria-hidden="true">
+            <div class="rail-fill" id="progressFill"></div>
+            <div class="rail-mark" id="progressMark"></div>
+          </div>
+
+          <div class="piano">
+            <div class="cat" aria-hidden="true"></div>
+            <div class="count-in" id="countIn" hidden></div>
+
+            <div class="book" id="book">
+              <img class="book-img" src="/scenes/book.png" alt="" />
+              <canvas class="sheet" id="sheetCanvas" aria-label="The phrase as sheet music"></canvas>
+              <div class="page-flip" id="pageFlip" aria-hidden="true"></div>
+            </div>
+
+            <div class="chords">
+              <div class="chord">
+                <p class="call-label">play</p>
+                <p class="chord-name is-want" id="chordWant">—</p>
+                <p class="call-finger" id="callFinger"></p>
+              </div>
+              <div class="chord">
+                <p class="call-label">you played</p>
+                <p class="chord-name is-played" id="chordPlayed">—</p>
+                <p class="call-finger" id="chordVerdict"></p>
+              </div>
+            </div>
+
+            <div class="river-frame">
+              <canvas class="river" id="riverCanvas" aria-hidden="true"></canvas>
+              <div class="river-fallback" id="riverFallback" hidden>
+                The river needs WebGL. The keyboard below still shows what to play.
+              </div>
+            </div>
+          </div>
+
+          <div class="keybed">
+            <div class="keyboard-frame is-stage">
+              <div class="keyboard-mount" id="keyboardMount"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide is-coach" id="coachBox">
+          <span class="guide-pip" aria-hidden="true"></span>
+          <p class="guide-say" id="coach"></p>
+        </div>
+
+        <div class="stage-foot">
+          <div class="console-row">
+            <span class="console-label">listening by</span>
+            <div class="sources" id="sourcesPlay" role="radiogroup"></div>
+            <span class="console-status is-compact" id="statusPlay"></span>
+          </div>
+          <div class="stage-foot-right">
+            <button class="ghost-btn" id="skipBtn" type="button">skip this note</button>
+            <label class="toggle">
+              <input type="checkbox" id="labelsToggle" checked />
+              <span>note names</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DONE ================= -->
+      <section class="screen finale" data-screen="done" hidden>
+        <p class="finale-stars" id="doneStars" aria-label="stars"></p>
+        <h2 class="finale-title" id="doneTitle">Finis</h2>
+        <p class="finale-line" id="doneLine"></p>
+        <p class="finale-xp" id="doneXp"></p>
+        <p class="finale-stage" id="doneStage"></p>
+        <dl class="finale-stats" id="doneStats"></dl>
+        <div class="hero-map is-wide" id="doneMap" aria-hidden="true"></div>
+        <div class="plan-actions is-center">
+          <button class="brass-btn" id="doneNext" type="button">Next phrase</button>
+          <button class="ghost-btn" id="doneAgain" type="button">play it again</button>
+          <a class="ghost-btn" id="donePlan" href="#/">back to the plan</a>
+        </div>
+      </section>
+
+      <!-- ================= FINIS: the whole piece ================= -->
+      <section class="screen finale is-finis" data-screen="finis" hidden>
+        <p class="finale-flourish" aria-hidden="true">❦</p>
+        <h2 class="finale-title">Finis</h2>
+        <p class="finis-piece" id="finisPiece"></p>
+        <p class="finale-line" id="finisLine"></p>
+        <div class="completion is-finis">
+          <div class="rail is-flat" aria-hidden="true"><div class="rail-fill" style="width: 100%"></div></div>
+        </div>
+        <dl class="finale-stats" id="finisStats"></dl>
+        <div class="hero-map is-wide" id="finisMap" aria-hidden="true"></div>
+        <div class="plan-actions is-center">
+          <button class="brass-btn" id="finisAll" type="button">Play it start to finish</button>
+          <a class="ghost-btn" href="#/library">another piece</a>
+        </div>
+      </section>
+
+      <!-- ================= TUNE / LISTENING ROOM ================= -->
+      <section class="screen listening" data-screen="tune" hidden>
+        <header class="screen-head">
+          <h2 class="screen-title">The listening room</h2>
+          <p class="screen-sub">
+            Play anything on your piano. Étude names what it hears — use this to check it is
+            listening properly, and to find the sensitivity that suits your room.
+          </p>
+        </header>
+
+        <div class="console-row">
+          <span class="console-label">listening by</span>
+          <div class="sources" id="sources" role="radiogroup"></div>
+        </div>
+        <div class="console-row">
+          <span class="console-label">input</span>
+          <div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div></div>
+          <span class="console-status" id="status">not listening</span>
+        </div>
+
+        <div class="tuner">
+          <div class="tuner-ring" id="tunerRing" style="--cents: 0; --on: 0">
+            <span class="tuner-note" id="tunerNote">—</span>
+            <span class="tuner-cents" id="tunerCents">play a note</span>
+          </div>
+          <p class="heard" id="heard" aria-live="polite"><span class="heard-idle">waiting for a note…</span></p>
+        </div>
+
+        <div class="keyboard-frame">
+          <div class="keyboard-mount" id="listenMount"></div>
+        </div>
+
+        <div class="mic-debug">
+          <div class="console-row">
+            <button class="ghost-btn" id="recordBtn" type="button">record 8 seconds of my piano</button>
+            <span class="console-status" id="recordStatus"></span>
+          </div>
+          <pre class="mic-readout" id="micDebug">—</pre>
+        </div>
+
+        <div class="listening-opts">
+          <label class="slider-label" for="sensitivity">
+            <span class="console-label">sensitivity</span>
+            <input type="range" id="sensitivity" min="0.4" max="2" step="0.05" value="1" />
+            <span class="slider-value" id="sensitivityValue">normal</span>
+          </label>
+          <p class="listening-tip">Hearing notes you didn't play? Drag right. Missing notes? Drag left.</p>
+        </div>
+      </section>
+
+      <!-- ================= PITCH ================= -->
+      <section class="screen deck" data-screen="pitch" hidden>
+        <header class="screen-head is-split">
+          <div>
+            <h2 class="screen-title">The pitch</h2>
+            <p class="screen-sub">Draft v0 · arrow keys or the buttons move between slides</p>
+          </div>
+          <span class="deck-count" id="deckCount">1 / 7</span>
+        </header>
+
+        <div class="slides" id="deck" tabindex="0">
+          <article class="slide">
+            <p class="slide-kicker">Étude</p>
+            <h3 class="slide-title">Learn piano from the music you already love.</h3>
+            <p class="slide-body">A piano teacher in the browser that takes the song stuck in your head, not the one a catalogue licensed.</p>
+          </article>
+          <article class="slide">
+            <p class="slide-kicker">The problem</p>
+            <h3 class="slide-title">Beginners quit when the song they wanted isn't there.</h3>
+            <p class="slide-body">Learning apps teach from the catalogue they could license. The learner's own song is usually missing, and sheet music on its own doesn't tell you which key to press.</p>
+          </article>
+          <article class="slide">
+            <p class="slide-kicker">The insight</p>
+            <h3 class="slide-title">The learner brings the score. The app brings the teacher.</h3>
+            <p class="slide-body">MusicXML, MIDI or a photo of sheet music becomes phrases, fingering and a lit keyboard. No licensing wall, because the learner already holds the copy.</p>
+          </article>
+          <article class="slide">
+            <p class="slide-kicker">How it works</p>
+            <h3 class="slide-title">Sound in, light out.</h3>
+            <p class="slide-body">The microphone hears a real piano. Notes fall onto the keys like rain. Wrong notes glow red on the key you actually pressed. Phrases unlock when they are clean three times.</p>
+          </article>
+          <article class="slide">
+            <p class="slide-kicker">Why it's fun</p>
+            <h3 class="slide-title">Fun is the feeling of a pattern being learned.</h3>
+            <p class="slide-body">Short phrases you can hold in your head, feedback within a tenth of a second, a visible map of what is mastered, and a daily goal that respects a real life.</p>
+          </article>
+          <article class="slide">
+            <p class="slide-kicker">Why now</p>
+            <h3 class="slide-title">No hardware, no install.</h3>
+            <p class="slide-body">Browser audio and WebGL are good enough to hear a piano and draw a river of light on a laptop. Everyone with a piano already has the only device needed.</p>
+          </article>
+          <article class="slide">
+            <p class="slide-kicker">Where we are</p>
+            <h3 class="slide-title">One learner, one piano, a working prototype.</h3>
+            <p class="slide-body">Import, detection, phrases and progress are built. The first user is learning her first piece with it. Everything on this page is a draft until it has a number behind it.</p>
+          </article>
+        </div>
+
+        <div class="deck-nav">
+          <button class="ghost-btn" id="deckPrev" type="button">← previous</button>
+          <button class="ghost-btn" id="deckNext" type="button">next →</button>
+        </div>
+      </section>
+
+      <!-- ================= PRICING ================= -->
+      <section class="screen pricing" data-screen="pricing" hidden>
+        <header class="screen-head">
+          <h2 class="screen-title">Pricing</h2>
+          <p class="screen-sub">Draft. Nothing here is validated yet; it is a shape to react to.</p>
+        </header>
+        <div class="tiers">
+          <article class="tier">
+            <p class="card-no">Student</p>
+            <p class="tier-price">Free</p>
+            <ul>
+              <li>Three studies on the shelf</li>
+              <li>One score of your own at a time</li>
+              <li>Microphone and MIDI input</li>
+              <li>Progress saved in this browser</li>
+            </ul>
+            <button class="ghost-btn" type="button" disabled>current plan</button>
+          </article>
+          <article class="tier is-featured">
+            <p class="card-no">Étude</p>
+            <p class="tier-price">$8<small>/month · draft</small></p>
+            <ul>
+              <li>Unlimited scores and photos of sheet music</li>
+              <li>Both hands, tempo ladder, mastery map</li>
+              <li>Progress synced across devices</li>
+              <li>Weekly practice letter</li>
+            </ul>
+            <button class="brass-btn" type="button" disabled>not yet</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="walk" id="walk" hidden></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

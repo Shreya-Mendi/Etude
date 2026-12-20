@@ -1,0 +1,22 @@
+{
+  "name": "etude",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Learn piano from the music you already love.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "omr": "python3 tools/omr.py"
+  },
+  "dependencies": {
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.171.0",
+    "playwright": "^1.64.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

@@ -1,0 +1,128 @@
+/* ==========================================================================
+   ÉTUDE — design tokens
+   A late-Victorian music-parlour palette. Foxed paper, sepia ink, brass
+   fittings, pressed-flower pastels. Nothing saturated, nothing neon.
+   ========================================================================== */
+
+:root {
+  /* ---- Paper & ink ---------------------------------------------------- */
+  --paper: #f4ede0; /* foxed cream, the base surface */
+  --paper-warm: #efe5d4; /* recessed panels */
+  --paper-deep: #e6d9c3; /* pressed / inset */
+  --paper-edge: #d8c8ad; /* hairline rules, staff lines */
+
+  --ink: #33291e; /* near-black sepia, body text */
+  --ink-soft: #6b5844; /* secondary text, marginalia */
+  --ink-faint: #9c8a72; /* disabled, watermark */
+
+  /* ---- Accents --------------------------------------------------------- */
+  --brass: #b08d57; /* fittings, dividers, the metronome */
+  --brass-lit: #d4b483; /* highlight on brass */
+  --rose: #c98b8b; /* dusty rose — decorative, streaks */
+  --rose-deep: #a86a6a;
+  --sage: #8fa089; /* pressed-fern green — decorative */
+  --lavender: #a89bb0; /* faded violet ink */
+  --oxblood: #7a3b3b; /* title rules, seals */
+
+  /* ---- Semantic: the two colours that carry the whole interaction ------ */
+  /* "play this next" — a vintage bottle-green, readable but never neon */
+  --target: #5f7f4a;
+  --target-soft: rgba(95, 127, 74, 0.18);
+  --target-glow: rgba(95, 127, 74, 0.45);
+
+  /* "you played this" — muted oxblood, reads as ink not as error */
+  --pressed: #a0524d;
+  --pressed-soft: rgba(160, 82, 77, 0.2);
+  --pressed-glow: rgba(160, 82, 77, 0.45);
+
+  /* correct = target and pressed agree */
+  --correct: #4f7042;
+  --correct-glow: rgba(79, 112, 66, 0.55);
+
+  /* ---- Piano key surfaces ---------------------------------------------- */
+  --key-white: #faf6ee;
+  --key-white-shade: #e4dac7;
+  --key-black: #2e2721;
+  --key-black-lit: #4a4038;
+  --key-felt: #8c4a4a; /* the red felt strip behind the keys */
+
+  /* ---- Type ------------------------------------------------------------ */
+  --font-display: "Cinzel", "Cormorant Garamond", "Hoefler Text", Georgia,
+    serif;
+  --font-serif: "Cormorant Garamond", "EB Garamond", "Hoefler Text", Georgia,
+    serif;
+  --font-hand: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "iA Writer Mono", "SF Mono", ui-monospace, monospace;
+  /* Chunky pixel display face for the game layer: counters, stars, the guide. */
+  --font-game: "Silkscreen", "Press Start 2P", var(--font-display);
+
+  --tracking-title: 0.18em;
+  --tracking-label: 0.24em;
+
+  /* ---- Geometry -------------------------------------------------------- */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --rule: 1px solid var(--paper-edge);
+  --rule-brass: 1px solid rgba(176, 141, 87, 0.4);
+
+  --shadow-plate: 0 1px 2px rgba(51, 41, 30, 0.08),
+    0 8px 24px rgba(51, 41, 30, 0.07);
+  --shadow-key: 0 2px 0 var(--key-white-shade), 0 3px 4px rgba(51, 41, 30, 0.18);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Night. The room after the lamp is out: a deep blue-black, keys lit from
+   within, moonlight on the right hand and lamplight on the left. Opt-in via
+   the toggle; the paper look stays the daytime default. */
+:root[data-theme="night"] {
+  --paper: #0b0f1a;
+  --paper-warm: #111727;
+  --paper-deep: #05070d;
+  --paper-edge: #243049;
+
+  --ink: #e8eefb;
+  --ink-soft: #a9b6d3;
+  --ink-faint: #66748f;
+
+  --brass: #e2b96a;
+  --brass-lit: #ffd98a;
+  --rose: #d49aa6;
+  --sage: #8fc8b4;
+  --lavender: #a7a3d6;
+  --oxblood: #ffb4a8;
+
+  --target: #9ad7ff;
+  --target-soft: rgba(154, 215, 255, 0.18);
+  --target-glow: rgba(154, 215, 255, 0.6);
+
+  --pressed: #ff6a6a;
+  --pressed-soft: rgba(255, 106, 106, 0.22);
+  --pressed-glow: rgba(255, 106, 106, 0.55);
+
+  --correct: #b7ffe3;
+  --correct-glow: rgba(183, 255, 227, 0.65);
+
+  --key-white: #e9eef7;
+  --key-white-shade: #b9c3d6;
+  --key-black: #0a0d14;
+  --key-black-lit: #1c2231;
+  --key-felt: #3b2a4a;
+
+  --shadow-plate: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 40px rgba(0, 0, 0, 0.5);
+  --shadow-key: 0 2px 0 var(--key-white-shade), 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ease: linear;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

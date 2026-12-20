@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.vite/
+
+# 500MB of ONNX runtime and OMR models — recreate with:
+#   python3 -m venv tools/.venv && tools/.venv/bin/pip install oemer
+tools/.venv/
+
+# Scanned scores and OMR output are yours, not the project's.
+scores/*
+!scores/.gitkeep
+public/scenes/_raw/
+
+# Local only: third-party installer and Claude app settings
+*.dmg
+.claude/
